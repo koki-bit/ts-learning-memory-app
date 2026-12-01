@@ -12,7 +12,7 @@ export default function StudyRecordItem(
             <p>タイトル：{record.title}</p>
             <p>カテゴリ：{record.category}</p>
             {record.minutes >= 0 && (
-                <p>学習時間：{record.minutes}</p>
+                <p>学習時間：{record.minutes}分</p>
             )}
             {record.memo !== undefined && (
                 <p>メモ：{record.memo}</p>
