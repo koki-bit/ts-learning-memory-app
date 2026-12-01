@@ -1,5 +1,7 @@
 import { sampleRecords } from "@/data/sampleRecords";
 import { addStudyRecord, filterByCategory, findById,getTotalMinutes } from "@/lib/studyRecordOperations";
+import StudyRecordList from "./components/StudyRecordList";
+import StudyRecordItem from "./components/StudyRecordItem";
 
 const addedRecords = addStudyRecord(sampleRecords, 
   {
@@ -20,44 +22,29 @@ export default function Home() {
 
       <section>
         <h2>元の学習記録</h2>
-        <ul>
-          {sampleRecords.map((record) => (
-            <li key={record.id}>
-              {record.title} / {record.category} / {record.minutes}分 / {record.memo !== undefined && record.memo}
-            </li>
-          ))}
-        </ul>
+        {sampleRecords.length > 0 && (
+          <StudyRecordList records={sampleRecords}/>
+        )}          
       </section>
 
       <section>
         <h2>カテゴリで絞り込んだ結果（typescript）</h2>
-        <ul>
-          {filteredCategoryRecords.map((record) => (
-            <li key={record.id}>
-              {record.title} / {record.category} / {record.minutes}分 / {record.memo !== undefined && record.memo}
-            </li>
-          ))}
-        </ul>
+        {filteredCategoryRecords.length > 0 && (
+          <StudyRecordList records={filteredCategoryRecords}/>
+        )}
       </section>
 
       <section>
-        <h2>記録を追加した結果</h2>
-        <ul>
-          {addedRecords.map((record) => (
-            <li key={record.id}>
-              {record.title} / {record.category} / {record.minutes}分 / {record.memo !== undefined && record.memo}
-            </li>
-          ))}
-        </ul>
+      <h2>記録を追加した結果</h2>
+        {addedRecords.length > 0 && (
+          <StudyRecordList records={addedRecords}/>
+        )}
       </section>
 
       <section>
         <h2>IDで検索した結果</h2>
         {foundRecord !== undefined ? (
-          <p>
-            {foundRecord.title} / {foundRecord.category} /
-            {foundRecord.minutes}分 / {foundRecord.memo !== undefined && foundRecord.memo}
-          </p>
+          <StudyRecordItem record={foundRecord}/>
         ) : (
           <p>該当する学習記録がありません</p>
         )}
