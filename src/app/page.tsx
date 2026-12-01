@@ -22,29 +22,37 @@ export default function Home() {
 
       <section>
         <h2>元の学習記録</h2>
-        {sampleRecords.length > 0 && (
+        {sampleRecords.length > 0 ? (
           <StudyRecordList records={sampleRecords}/>
+        ): (
+          <p>該当する学習記録がありません</p>
         )}          
       </section>
 
       <section>
         <h2>カテゴリで絞り込んだ結果（typescript）</h2>
-        {filteredCategoryRecords.length > 0 && (
+        {filteredCategoryRecords.length > 0 ? (
           <StudyRecordList records={filteredCategoryRecords}/>
+        ) : (
+          <p>該当する学習記録がありません</p>
         )}
       </section>
 
       <section>
       <h2>記録を追加した結果</h2>
-        {addedRecords.length > 0 && (
+        {addedRecords.length > 0 ? (
           <StudyRecordList records={addedRecords}/>
+        ) : (
+          <p>該当する学習記録がありません</p>
         )}
       </section>
 
       <section>
         <h2>IDで検索した結果</h2>
         {foundRecord !== undefined ? (
-          <StudyRecordItem record={foundRecord}/>
+          <ul>
+            <StudyRecordItem record={foundRecord}/>
+          </ul>
         ) : (
           <p>該当する学習記録がありません</p>
         )}
