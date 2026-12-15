@@ -69,54 +69,65 @@ export default function StudyRecordForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate>
-      <label htmlFor="title">タイトル：</label>
-      <input 
-        id="title" 
-        type="text" 
-        value={title} 
-        onChange={(event) => setTitle(event.target.value)}
-      />
+    <form className="study-form" onSubmit={handleSubmit} noValidate>
+      <h2 className="study-form-title">学習記録を追加</h2>
 
-      <label htmlFor="category">カテゴリ：</label>
-      <select 
-        id="category"
-        value={category}
-        onChange={(event) => {
-            const value = event.target.value;
+      <div className="form-field">
+        <label htmlFor="title">タイトル：</label>
+            <input 
+                id="title" 
+                type="text" 
+                value={title} 
+                onChange={(event) => setTitle(event.target.value)}
+            />
+      </div>
+      
+      <div className="form-field">
+        <label htmlFor="category">カテゴリ：</label>
+        <select 
+            id="category"
+            value={category}
+            onChange={(event) => {
+                const value = event.target.value;
 
-            if (isCategory(value)) {
-                setCategory(value);
-            }
-        }}
-      >
-        <option value="typescript">TypeScript</option>
-        <option value="react">React</option>
-        <option value="nextjs">Next.js</option>
-        <option value="sql">SQL</option>
-      </select>
-
-      <label htmlFor="minutes">学習時間：</label>
-      <input 
-        id="minutes" 
-        type="text"
-        value={minutes}
-        onChange={(event) => setMinutes(event.target.value)} 
-      />
-
-      <label htmlFor="memo">メモ：</label>
-      <textarea 
-        id="memo" 
-        rows={4}
-        value={memo}
-        onChange={(event) => setMemo(event.target.value)}
-      />
+                if (isCategory(value)) {
+                    setCategory(value);
+                }
+            }}
+        >
+            <option value="typescript">TypeScript</option>
+            <option value="react">React</option>
+            <option value="nextjs">Next.js</option>
+            <option value="sql">SQL</option>
+        </select>
+      </div>
+      
+      <div className="form-field">
+        <label htmlFor="minutes">学習時間：</label>
+        <input 
+            id="minutes" 
+            type="text"
+            value={minutes}
+            onChange={(event) => setMinutes(event.target.value)} 
+        />
+      </div>
+      
+      <div className="form-field">
+        <label htmlFor="memo">メモ：</label>
+        <textarea 
+            id="memo" 
+            rows={4}
+            value={memo}
+            onChange={(event) => setMemo(event.target.value)}
+        />
+      </div>
+      
 
       {error !== "" && (
-        <p role="alert">{error}</p>
+        <p className="form-error" role="alert">{error}</p>
       )}
 
-      <button type="submit">
+      <button className="submit-button" type="submit">
         追加する
       </button>
     </form>

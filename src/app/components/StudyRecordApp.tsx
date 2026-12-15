@@ -24,8 +24,14 @@ export default function StudyRecordApp() {
   }
 
   return (
-    <div>
+    <div className="study-app">
       <StudyRecordForm onAdd={handleAddRecord} />
+      <section aria-labelledby="record-list-heading">
+        <h2 id="record-list-heading" className="record-list-title">
+            学習記録一覧
+        </h2>
+        <StudyRecordList records={records}/>
+      </section>
       <StudyRecordList records={records} />
     </div>
   );

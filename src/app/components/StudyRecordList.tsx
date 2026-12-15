@@ -9,7 +9,7 @@ export default function StudyRecordList(
     { records }: StudyRecordListProps
 ) {
     return (
-        <ul>
+        <ul className="study-record-list">
             {records.map((record) => (
                 <StudyRecordItem 
                     key={record.id}
