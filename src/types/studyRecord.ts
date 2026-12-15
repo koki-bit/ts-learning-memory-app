@@ -7,3 +7,5 @@ export type StudyRecord = {
     minutes : number;
     memo ?: string;  
 };
+
+export type NewStudyRecord = Omit<StudyRecord, "id">;
