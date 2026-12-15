@@ -32,7 +32,6 @@ export default function StudyRecordApp() {
         </h2>
         <StudyRecordList records={records}/>
       </section>
-      <StudyRecordList records={records} />
     </div>
   );
 }
