@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { NewStudyRecord, StudyRecord } from "@/types/studyRecord";
 import { sampleRecords } from "@/data/sampleRecords";
 import StudyRecordList from "./StudyRecordList";
@@ -9,6 +9,24 @@ import StudyRecordForm from "./StudyRecordForm";
 import StudyRecordSummary from "./StudyRecordSummary";
 import CategoryFilter, { CategoryFilterValue } from "./CategoryFilter";
 // 必要な型・コンポーネント・関数をimportする
+
+const KEY = "study-records:v1";
+
+function parseRecords(raw: string): StudyRecord[] {
+  const data: unknown = JSON.parse(raw);
+  if (!Array.isArray(data) || !data.every(item =>
+    item !== null && typeof item === "object" &&
+    typeof item.id === "string" &&
+    typeof item.title === "string" &&
+    ["typescript", "react", "nextjs", "sql"].includes(item.category) &&
+    Number.isFinite(item.minutes) && item.minutes >= 0 &&
+    (
+      item.memo === undefined || typeof item.memo === "string")
+  )) {
+    throw new Error("学習記録の形式が違います");
+  }
+  return data;
+}
 
 export default function StudyRecordApp() {
   const [records, setRecords] =
@@ -34,8 +52,50 @@ export default function StudyRecordApp() {
     )
   }
 
+const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw !== null) {
+        // マウント後にブラウザの保存データをstateへ復元するため
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setRecords(parseRecords(raw));
+      }
+      setStatus("ready");
+    } catch {
+      setStatus("error");
+    }
+  }, []);
+
+  useEffect(() => {
+    if (status !== "ready") return;
+
+    const timer = window.setTimeout(() => {
+      console.log("保存対象", records.length, "件");
+    }, 1000);
+
+    return () => window.clearTimeout(timer);
+  }, [records, status]);
+
+  useEffect(() => {
+    if (status !== "ready") return;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(records));
+    } catch {
+      // 保存失敗を画面に通知し、以降の保存を停止するため
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setStatus("error");
+    }
+  }, [records,status]);
+
+  if (status === "loading") return <p>読み込み中...</p>;
+
   return (
     <div className="study-app">
+      {status === "error" && (
+        <p role="alert">保存先が利用できません。変更後はこの画面だけに残ります。</p>
+      )}
       <StudyRecordForm onAdd={handleAddRecord} />
       
       <section aria-labelledby="record-list-heading">
