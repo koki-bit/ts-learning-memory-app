@@ -2,10 +2,12 @@ import { StudyRecord } from "@/types/studyRecord"
 
 type StudyRecordItemProps = {
     record: StudyRecord;
+    onEdit: (record: StudyRecord) => void;
+    onDelete: (record: StudyRecord) => void;
 }
 
 export default function StudyRecordItem(
-    { record }: StudyRecordItemProps
+    { record, onEdit, onDelete }: StudyRecordItemProps
 ) {
     return (
         <li className="study-record">
@@ -20,6 +22,16 @@ export default function StudyRecordItem(
             {record.memo && (
             <p className="study-record-memo">メモ：{record.memo}</p>
             )}
+
+            <div className="study-record-actions">
+                <button className="edit-button" type="button" onClick={() => onEdit(record)}>
+                    編集
+                </button>
+
+                <button className="delete-button" type="button" onClick={() => onDelete(record)}>
+                    削除
+                </button>
+            </div>
         </li>
     );
     
