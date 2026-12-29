@@ -4,10 +4,12 @@ import { useEffect, useState } from "react";
 import { NewStudyRecord, StudyRecord } from "@/types/studyRecord";
 import { sampleRecords } from "@/data/sampleRecords";
 import StudyRecordList from "./StudyRecordList";
-import { addStudyRecord, filterByCategory, getTotalMinutes } from "@/lib/studyRecordOperations";
+import { addStudyRecord, deleteStudyRecord, filterByCategory, getTotalMinutes, saveStudyRecord } from "@/lib/studyRecordOperations";
 import StudyRecordForm from "./StudyRecordForm";
 import StudyRecordSummary from "./StudyRecordSummary";
 import CategoryFilter, { CategoryFilterValue } from "./CategoryFilter";
+import StudyRecordEditForm from "./StudyRecordEditForm";
+import StudyRecordDeleteModal from "./StudyRecordDeleteModal";
 // 必要な型・コンポーネント・関数をimportする
 
 const KEY = "study-records:v1";
@@ -50,7 +52,36 @@ export default function StudyRecordApp() {
     setRecords((prevRecords) =>
         addStudyRecord(prevRecords, newRecord)
     )
+  };
+
+type ModalState =
+  | { type: "edit"; record: StudyRecord }
+  | { type: "delete"; record: StudyRecord }
+  | null;
+
+const [modal, setModal] = useState<ModalState>(null);
+
+  function handleClickEditRecord(record: StudyRecord) {
+    setModal({ type: "edit", record });
+  };
+
+  function handleSaveRecord(record: StudyRecord) {
+    setRecords((prevRecords) =>
+      saveStudyRecord(prevRecords, record)
+    );
+    setModal(null);
+  };
+
+  function handleClickDeleteRecord(record: StudyRecord) {
+    setModal({ type: "delete", record });
   }
+
+  function handleDeleteRecord(id: string) {
+    setRecords((prevRecords) =>
+      deleteStudyRecord(prevRecords, id)
+    );
+    setModal(null);
+  };
 
 const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
 
@@ -102,14 +133,44 @@ const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
         <h2 id="record-list-heading" className="record-list-title">
           学習記録一覧
         </h2>
-        <CategoryFilter value={selectedCategory} onChange={setSelectedCategory} />
-        <StudyRecordSummary count={visibleRecords.length} totalMinutes={totalMinutes} />
+
+        <CategoryFilter
+          value={selectedCategory}
+          onChange={setSelectedCategory}
+        />
+
+        <StudyRecordSummary
+          count={visibleRecords.length}
+          totalMinutes={totalMinutes}
+        />
+
         {visibleRecords.length === 0 ? (
           <p>このカテゴリの学習記録はありません。</p>
         ) : (
-          <StudyRecordList records={visibleRecords} />
+          <StudyRecordList
+            records={visibleRecords}
+            onEdit={handleClickEditRecord}
+            onDelete={handleClickDeleteRecord}
+          />
         )}
       </section>
+
+      {modal?.type === "edit" && (
+        <StudyRecordEditForm
+          key={modal.record.id}
+          record={modal.record}
+          onSave={handleSaveRecord}
+          onCancel={() => setModal(null)}
+        />
+      )}
+
+      {modal?.type === "delete" && (
+        <StudyRecordDeleteModal
+          record={modal.record}
+          onDelete={handleDeleteRecord}
+          onCancel={() => setModal(null)}
+        />
+      )}
       
     </div>
     

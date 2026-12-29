@@ -9,6 +9,28 @@ export const addStudyRecord = (
   return newRecords;
 };
 
+export const deleteStudyRecord = (
+  records: StudyRecord[],
+  id: string
+): StudyRecord[] => {
+  const newRecords = records.filter((record) => record.id !== id);
+  return newRecords;
+};
+
+export const saveStudyRecord = (
+  records: StudyRecord[],
+  editRecord: StudyRecord
+): StudyRecord[] => {
+  const newRecords = records.map((record) => {
+    if (record.id === editRecord.id) {
+      return editRecord;
+    }
+    return record;
+  });
+
+  return newRecords;
+};
+
 export const filterByCategory = (
   records: StudyRecord[],
   category: Category,

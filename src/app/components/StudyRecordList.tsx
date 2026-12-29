@@ -3,10 +3,12 @@ import StudyRecordItem from "./StudyRecordItem";
 
 type StudyRecordListProps = {
   records: StudyRecord[];
+  onEdit: (record: StudyRecord) => void;
+  onDelete: (record: StudyRecord) => void;
 };
 
 export default function StudyRecordList(
-    { records }: StudyRecordListProps
+    { records, onEdit, onDelete }: StudyRecordListProps
 ) {
     return (
         <ul className="study-record-list">
@@ -14,6 +16,8 @@ export default function StudyRecordList(
                 <StudyRecordItem 
                     key={record.id}
                     record={record}
+                    onEdit={onEdit}
+                    onDelete={onDelete}
                 />
             ))}
         </ul>
