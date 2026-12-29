@@ -23,12 +23,17 @@ export default function StudyRecordDeleteModal(
     }, []);
 
     return (
-        <dialog ref={dialogRef} onCancel={onCancel} className="study-record">
+        <dialog ref={dialogRef}
+          onCancel={onCancel}
+          className="study-record"
+          aria-labelledby="delete-title"
+          aria-describedby="delete-description delete-warning"
+        >
             
-            <h3 className="study-record-title">学習記録の削除</h3>
-            <p>「{record.title}」を削除してもよろしいですか？</p>
+            <h3 id="delete-title" className="study-record-title">学習記録の削除</h3>
+            <p id="delete-description">「{record.title}」を削除してもよろしいですか？</p>
 
-            <p>この操作は取り消せません。</p>
+            <p id="delete-warning">この操作は取り消せません。</p>
 
             <div className="study-record-actions">
                 <button className="edit-button" type="button" onClick={onCancel}>

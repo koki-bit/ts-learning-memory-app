@@ -77,9 +77,9 @@ export default function StudyRecordEditForm ({
     }
 
     return (
-        <dialog ref={dialogRef} onCancel={onCancel} className="edit-dialog">
+        <dialog ref={dialogRef} onCancel={onCancel} className="edit-dialog" aria-labelledby="edit-dialog-title">
             <form className="study-form" onSubmit={handleSubmit} noValidate>
-                <h2 className="study-form-title">学習記録を編集</h2>
+                <h2 id="edit-dialog-title" className="study-form-title">学習記録を編集</h2>
 
                 <div className="form-field">
                     <label htmlFor="edit-title">タイトル：</label>
