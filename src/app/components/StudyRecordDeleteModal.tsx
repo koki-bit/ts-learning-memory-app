@@ -1,4 +1,5 @@
 import { StudyRecord } from "@/types/studyRecord";
+import { useEffect, useRef } from "react";
 
 type StudyRecordDeleteModalProps = {
     record: StudyRecord;
@@ -9,8 +10,20 @@ type StudyRecordDeleteModalProps = {
 export default function StudyRecordDeleteModal(
     { record, onDelete, onCancel }: StudyRecordDeleteModalProps
 ) {
+    const dialogRef = useRef<HTMLDialogElement>(null);
+
+    useEffect(() => {
+        const dialog = dialogRef.current;
+
+        dialog?.showModal();
+
+        return () => {
+            dialog?.close();
+        };
+    }, []);
+
     return (
-        <div className="study-record">
+        <dialog ref={dialogRef} onCancel={onCancel} className="study-record">
             
             <h3 className="study-record-title">学習記録の削除</h3>
             <p>「{record.title}」を削除してもよろしいですか？</p>
@@ -26,6 +39,6 @@ export default function StudyRecordDeleteModal(
                     削除
                 </button>
             </div>
-        </div>
+        </dialog>
     )
 }

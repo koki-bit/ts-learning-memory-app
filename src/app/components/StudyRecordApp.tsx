@@ -54,12 +54,12 @@ export default function StudyRecordApp() {
     )
   };
 
-type ModalState =
-  | { type: "edit"; record: StudyRecord }
-  | { type: "delete"; record: StudyRecord }
-  | null;
+  type ModalState =
+    | { type: "edit"; record: StudyRecord }
+    | { type: "delete"; record: StudyRecord }
+    | null;
 
-const [modal, setModal] = useState<ModalState>(null);
+  const [modal, setModal] = useState<ModalState>(null);
 
   function handleClickEditRecord(record: StudyRecord) {
     setModal({ type: "edit", record });
@@ -83,7 +83,7 @@ const [modal, setModal] = useState<ModalState>(null);
     setModal(null);
   };
 
-const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
 
   useEffect(() => {
     try {
